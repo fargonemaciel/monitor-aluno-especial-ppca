@@ -29,8 +29,8 @@ CloudWatch Logs: status_code e erros
 ## Roteiro (peso por esforço)
 | Passo | Conteúdo | Peso | Status |
 |---|---|---|---|
-| 1 | Fundação: repositório, venv, robots.txt como função | 10% | em andamento (feito até `pip freeze`; falta `src/verificar_robots.py` + commit) |
-| 2 | Scraper local (home → Editais → posts → regex) | 20% | pendente |
+| 1 | Fundação: repositório, venv, robots.txt como função | 10% | concluído (home liberada pelo robots.txt) |
+| 2 | Scraper local (home → Editais → posts → regex) | 20% | concluído (categoria via botão "Ver todos"; 7 posts lidos, 3 de aluno especial) |
 | 3 | Memória no S3 (links já vistos) | 10% | pendente |
 | 4 | Resumo com Bedrock (`boto3`, Nova 2 Lite) | 15% | pendente |
 | 5 | E-mail com SNS | 5% | pendente |
@@ -42,16 +42,21 @@ Atualize a coluna Status desta tabela **somente** quando eu confirmar que execut
 
 ## Modo de trabalho (obrigatório)
 - **Modo assistido:** você escreve o código nos arquivos; eu leio, questiono e refatoramos juntos.
-  Para cada bloco, nesta ordem:
-  1. **Antes de escrever:** explique em até 5 linhas o que o bloco vai fazer e por quê. Espere meu "ok".
+  Para cada bloco, nesta ordem, **sem me fazer perguntas de verificação nem pedir "ok" para seguir**:
+  1. **Antes de escrever:** explique em até 5 linhas o que o bloco vai fazer e por quê.
   2. **Escreva** o código com comentários em português linha a linha, no estilo da disciplina.
-  3. **Depois de escrever:** mostre o diff e me faça **1 pergunta de compreensão** sobre o trecho
-     (ex.: "o que acontece se o site devolver 404 aqui?"). Não responda por mim.
-  4. **Antes de eu rodar:** peça que eu diga qual saída espero. Só então informe o comando.
-  5. **Refatoração:** quando eu propuser uma mudança, avalie com honestidade (pode discordar) e
-     aplique só depois de eu confirmar.
-- **Eu rodo os comandos** que tocam rede ou AWS e trago a saída. Você pode ler arquivos e rodar
-  verificações locais (ex.: `python -m py_compile`), mas não execute o scraper contra o site.
+  3. **Depois de escrever:** mostre o diff, explique os pontos-chave (o que cada parte faz, o que
+     acontece nos casos de erro) e informe o comando e a saída esperada.
+  4. **Refatoração:** quando eu propuser uma mudança, avalie com honestidade (pode discordar) e aplique.
+- **Só pare para me perguntar** quando a decisão mudar a solução (ex.: duas abordagens com
+  trade-off real) ou envolver AWS, commit/push ou apagar arquivos.
+- **Acesso ao site:** você pode fazer requisições GET ao ppca.unb.br para inspecionar o HTML e testar
+  o scraper, sempre com `CABECALHOS`, `timeout=10`, checando `pode_acessar` antes e no máximo
+  ~10 requisições por sessão (sem laços de paginação agressivos). Salve HTML de inspeção em
+  `amostras/` (ignorada pelo git) para não baixar a mesma página de novo.
+- **Mostre o que descobriu:** ao inspecionar o HTML, me mostre o trecho relevante (tags e classes)
+  e explique como chegou ao seletor, antes de escrevê-lo no código.
+- **AWS é comigo:** comandos que criam, alteram ou apagam recursos na AWS eu executo e trago a saída.
 - **Um bloco por vez.** Para cada bloco, informe: objetivo, arquivo/local, ação, resultado esperado e o que
   devo trazer de volta. Não avance para um bloco dependente sem eu trazer a saída real.
 - **Incremental de verdade:** cada passo reaproveita o anterior (importar funções, não copiar).
